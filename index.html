@@ -1,1 +1,218 @@
-PLACEHOLDER_FULL_HTML_CONTENT_HERE
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Master Life Maker Profit Monitor — Forevermore / Sausage Therapy</title>
+<style>
+:root { --bg:#0a0e17; --card:#121826; --accent:#4ade80; --peace:#a5b4fc; --warm:#fbbf24; --text:#e2e8f0; --muted:#94a3b8; }
+*{box-sizing:border-box}
+body{margin:0;background:linear-gradient(135deg,#0a0e17,#1e1b4b);color:var(--text);font-family:system-ui,-apple-system,sans-serif;line-height:1.5}
+header{padding:2rem 1.5rem;text-align:center;border-bottom:1px solid #1e293b}
+h1{margin:0;font-size:2rem;background:linear-gradient(90deg,#4ade80,#a5b4fc);-webkit-background-clip:text;-webkit-text-fill-color:transparent}
+.subtitle{color:var(--muted);margin-top:.5rem}
+.container{max-width:1200px;margin:0 auto;padding:1.5rem}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(280px,1fr));gap:1rem;margin:1.5rem 0}
+.card{background:var(--card);border:1px solid #1e293b;border-radius:12px;padding:1.25rem;box-shadow:0 4px 20px rgba(0,0,0,.3)}
+.card h3{margin:0 0 .5rem;color:var(--accent)}
+.big{font-size:2.2rem;font-weight:700;color:var(--accent)}
+.controls{display:flex;flex-wrap:wrap;gap:1rem;margin:1rem 0}
+label{display:block;font-size:.85rem;color:var(--muted);margin-bottom:.25rem}
+input[type=range]{width:100%}
+button{background:var(--accent);color:#0a0e17;border:none;padding:.6rem 1.2rem;border-radius:8px;font-weight:600;cursor:pointer}
+button:hover{filter:brightness(1.1)}
+.engine{border-left:3px solid var(--peace);padding-left:.75rem;margin:.75rem 0}
+.engine h4{margin:.25rem 0}
+.status{display:inline-block;padding:.15rem .5rem;border-radius:999px;font-size:.75rem;background:#1e293b}
+.ready{background:#14532d;color:#86efac}
+.action{background:#1e3a8a;color:#bfdbfe}
+textarea{width:100%;background:#0f172a;color:var(--text);border:1px solid #334155;border-radius:8px;padding:.5rem;font-family:inherit}
+.footer{text-align:center;padding:2rem;color:var(--muted);font-size:.85rem}
+</style>
+</head>
+<body>
+<header>
+  <h1>Master Life Maker Profit Monitor</h1>
+  <p class="subtitle">Pure & Peaceful Balance • Real Money Engines • Forevermore Farm / Sausage Therapy</p>
+  <p>Interactive control for human feel + paid campaign push • Deposits track to CommBank</p>
+</header>
+<div class="container">
+  <div class="grid">
+    <div class="card">
+      <h3>Total Passive Inflow (this month)</h3>
+      <div class="big" id="total">$0</div>
+      <p>Edit streams below to track real deposits. Data persists in browser.</p>
+    </div>
+    <div class="card">
+      <h3>Human Feel Optimiser</h3>
+      <div class="controls">
+        <div style="flex:1"><label>Peace / Warmth <span id="peaceVal">70</span>%</label><input type="range" id="peace" min="0" max="100" value="70"></div>
+        <div style="flex:1"><label>Consciousness Depth <span id="depthVal">60</span>%</label><input type="range" id="depth" min="0" max="100" value="60"></div>
+      </div>
+      <p id="feelPreview">Warm, grounded, pure balance messaging. Dogs as family. Service first.</p>
+    </div>
+    <div class="card">
+      <h3>Paid Campaign Desk</h3>
+      <label>Daily Budget (AUD)</label>
+      <input type="number" id="budget" value="20" style="width:100%;padding:.4rem;background:#0f172a;color:white;border:1px solid #334155;border-radius:6px">
+      <label style="margin-top:.5rem">Target Audience Note</label>
+      <input type="text" id="audience" value="PTSD / trauma survivors, NDIS participants, dog lovers seeking healing" style="width:100%;padding:.4rem;background:#0f172a;color:white;border:1px solid #334155;border-radius:6px">
+      <button onclick="generateCampaign()" style="margin-top:.75rem">Generate Ad Copy + Plan</button>
+      <textarea id="campaignOut" rows="6" readonly style="margin-top:.5rem"></textarea>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>10 Real Passive Income Engines (not simulated)</h3>
+    <p>These are actual business systems you can activate. Track real revenue here. Money lands in CommBank via Stripe/Gumroad/Shopify payouts.</p>
+    <div id="engines"></div>
+  </div>
+
+  <div class="card">
+    <h3>Stream Tracker (edit real numbers)</h3>
+    <div id="streams"></div>
+    <button onclick="addStream()">+ Add Stream</button>
+    <button onclick="saveAll()" style="margin-left:.5rem;background:#a5b4fc;color:#0a0e17">Save All</button>
+  </div>
+</div>
+<div class="footer">
+  Built for Emily Blue Richards / Forevermore Farm / Sausage Therapy Pty Ltd (ABN 89 696 625 751)<br>
+  Real engines require setup (Stripe, Gumroad, content upload, ads). Dashboard is the command centre.<br>
+  Live Vercel master: https://master-life-maker-profit-monitor-9b7426031-sausagetherapy.vercel.app
+</div>
+<script>
+const engines = [
+  {name:"Sausage Therapy Digital Membership", desc:"Monthly access to therapy dog protocols, cancer-detection training notes, NDIS-friendly sessions. Low marginal cost.", action:"Launch on Gumroad or Stripe + your site", status:"ready"},
+  {name:"Noosa Dachshunds Therapy Placement Leads", desc:"Premium emotional support / service dog placements. High ticket.", action:"Landing page + booking form + deposit", status:"action"},
+  {name:"Visual Content Licensing (stock + prints)", desc:"Dachshund / farm / therapy photos & video to Adobe Stock, Shutterstock, Etsy prints.", action:"Upload batch via visual-wealth-upsurge pipeline", status:"ready"},
+  {name:"Grant Pipeline Automation", desc:"SPARK, NDIS, Female Founders, Olympics legacy. Auto-draft + track.", action:"Calendar alerts + form fillers", status:"action"},
+  {name:"Property Cashflow Optimiser", desc:"Track Cooran / Brisbane / ACT Land Rent yields & reno ROI.", action:"Sheets + alerts", status:"ready"},
+  {name:"Merch Empire (Wiener Coaster + harnesses)", desc:"Physical + digital merch. Shopify or print-on-demand.", action:"Connect Shopify", status:"action"},
+  {name:"Crypto / Jupiter Lend Yield Monitor", desc:"Track existing portfolio yields. Risk-controlled.", action:"Daily wallet check script", status:"ready"},
+  {name:"Pet Pulse Clinic Bookings", desc:"Canberra / mobile therapy clinics.", action:"Booking calendar + payments", status:"action"},
+  {name:"Consciousness Content Funnel", desc:"Free value (stories, dog wisdom) → paid programs. Email sequences.", action:"Lead magnet + nurture", status:"ready"},
+  {name:"NDIS Animal-Assisted Therapy Provider Tools", desc:"Provider portal, invoicing, participant matching.", action:"Compliance + billing automation", status:"action"}
+];
+
+const defaultStreams = [
+  {name:"Sausage Therapy Memberships", amount:0},
+  {name:"Therapy Placements", amount:0},
+  {name:"Content Licensing", amount:0},
+  {name:"Merch / Shopify", amount:0},
+  {name:"Grants / Funding", amount:0},
+  {name:"Crypto Yields", amount:0}
+];
+
+function load() {
+  const saved = JSON.parse(localStorage.getItem("lifemaker") || "{}");
+  const streams = saved.streams || defaultStreams;
+  const peace = saved.peace ?? 70;
+  const depth = saved.depth ?? 60;
+  document.getElementById("peace").value = peace;
+  document.getElementById("depth").value = depth;
+  updateFeel();
+  renderStreams(streams);
+  renderEngines();
+  updateTotal();
+}
+
+function renderEngines() {
+  const el = document.getElementById("engines");
+  el.innerHTML = engines.map(e => `
+    <div class="engine">
+      <h4>${e.name} <span class="status ${e.status}">${e.status}</span></h4>
+      <p>${e.desc}</p>
+      <small>Next action: ${e.action}</small>
+    </div>
+  `).join("");
+}
+
+function renderStreams(streams) {
+  const el = document.getElementById("streams");
+  el.innerHTML = streams.map((s,i) => `
+    <div style="display:flex;gap:.5rem;margin:.4rem 0;align-items:center">
+      <input value="${s.name}" onchange="updateStream(${i},'name',this.value)" style="flex:2;padding:.4rem;background:#0f172a;color:white;border:1px solid #334155;border-radius:6px">
+      <input type="number" value="${s.amount}" onchange="updateStream(${i},'amount',+this.value)" style="flex:1;padding:.4rem;background:#0f172a;color:white;border:1px solid #334155;border-radius:6px">
+      <button onclick="removeStream(${i})" style="background:#7f1d1d;color:white;padding:.4rem .6rem">×</button>
+    </div>
+  `).join("");
+  window.streams = streams;
+}
+
+function updateStream(i, field, val) {
+  window.streams[i][field] = val;
+  updateTotal();
+  saveAll(true);
+}
+
+function removeStream(i) {
+  window.streams.splice(i,1);
+  renderStreams(window.streams);
+  updateTotal();
+  saveAll(true);
+}
+
+function addStream() {
+  window.streams.push({name:"New Stream", amount:0});
+  renderStreams(window.streams);
+  saveAll(true);
+}
+
+function updateTotal() {
+  const total = (window.streams || []).reduce((a,s)=>a+(+s.amount||0),0);
+  document.getElementById("total").textContent = "$" + total.toLocaleString();
+}
+
+function updateFeel() {
+  const p = +document.getElementById("peace").value;
+  const d = +document.getElementById("depth").value;
+  document.getElementById("peaceVal").textContent = p;
+  document.getElementById("depthVal").textContent = d;
+  let msg = "Messaging tuned: ";
+  if (p > 70 && d > 50) msg += "Deeply peaceful, pure balance, dogs as family, service over self. Soft green energy.";
+  else if (p > 50) msg += "Warm and grounded. Healing focus with gentle urgency for those ready.";
+  else msg += "Clear and direct. Value + impact. Ready for conversion.";
+  document.getElementById("feelPreview").textContent = msg;
+  saveAll(true);
+}
+
+function generateCampaign() {
+  const budget = document.getElementById("budget").value;
+  const audience = document.getElementById("audience").value;
+  const p = +document.getElementById("peace").value;
+  const d = +document.getElementById("depth").value;
+  const tone = p > 65 ? "warm, peaceful, pure balance" : "clear, healing-focused";
+  const out = `Campaign Plan (AUD $${budget}/day)
+Audience: ${audience}
+
+Ad Copy Variants (human feel optimised — ${tone}):
+1. "Your healing journey starts with a dachshund who understands. Sausage Therapy — pure, peaceful support for trauma and recovery. Limited places."
+2. "Cancer-detection trained dachshunds + emotional support. Real help for real lives. Forevermore Farm / Sausage Therapy."
+3. "Every session fuels more dogs helping more people. Choose pure balance. Book your therapy dog experience."
+
+Next steps:
+- Set up Meta / Google Ads account (if not already)
+- Connect Stripe for payments → CommBank
+- Start with $${budget} test, measure cost per lead / booking
+- Scale winners. Reinvest into more content + dog care.
+
+Generated ${new Date().toLocaleString()}`;
+  document.getElementById("campaignOut").value = out;
+}
+
+function saveAll(silent) {
+  const data = {
+    streams: window.streams || defaultStreams,
+    peace: +document.getElementById("peace").value,
+    depth: +document.getElementById("depth").value
+  };
+  localStorage.setItem("lifemaker", JSON.stringify(data));
+  if (!silent) alert("Saved locally. For cloud sync, export or connect to your Drive / Sheets later.");
+}
+
+document.getElementById("peace").oninput = updateFeel;
+document.getElementById("depth").oninput = updateFeel;
+load();
+</script>
+</body>
+</html>
